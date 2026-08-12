@@ -5,8 +5,8 @@ const DATABASE_URL =
   process.env.DATABASE_URL ||
   'postgres://asadmin:thisis%40test12@localhost:6432/pg_admin';
 
-const TOTAL = Number(process.env.ROWS || 1_000_000);
-const BATCH = 5_000;
+const TOTAL = Number(process.env.ROWS || 10000000); // 10 million
+const BATCH = 5000;
 
 const DOMAINS = ['gmail', 'yahoo', 'outlook', 'hotmail', 'proton', 'zoho'];
 const TLDS = ['com', 'net', 'org', 'io', 'co', 'in'];
@@ -21,8 +21,8 @@ function word(len) {
 }
 
 function digits(len) {
-  let s = '';
-  for (let i = 0; i < len; i++) s += rand(10);
+  let s = String(1 + rand(9)); // no leading zero
+  for (let i = 1; i < len; i++) s += rand(10);
   return s;
 }
 
