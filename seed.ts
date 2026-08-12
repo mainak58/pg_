@@ -1,4 +1,4 @@
-const { Client } = require('pg');
+import { Client } from 'pg';
 
 // password thisis@test12 -> @ must be %40 in a URL
 const DATABASE_URL =
@@ -11,22 +11,22 @@ const BATCH = 5000;
 const DOMAINS = ['gmail', 'yahoo', 'outlook', 'hotmail', 'proton', 'zoho'];
 const TLDS = ['com', 'net', 'org', 'io', 'co', 'in'];
 
-const rand = (n) => Math.floor(Math.random() * n);
-const pick = (a) => a[rand(a.length)];
+const rand = (n: number) => Math.floor(Math.random() * n);
+const pick = <T,>(a: T[]): T => a[rand(a.length)];
 
-function word(len) {
+function word(len: number) {
   let s = '';
   for (let i = 0; i < len; i++) s += String.fromCharCode(97 + rand(26));
   return s;
 }
 
-function digits(len) {
+function digits(len: number) {
   let s = String(1 + rand(9)); // no leading zero
   for (let i = 1; i < len; i++) s += rand(10);
   return s;
 }
 
-function row() {
+function row(): string[] {
   const f = word(5);
   const l = word(5);
   return [
@@ -38,7 +38,7 @@ function row() {
   ];
 }
 
-function progress(done, started) {
+function progress(done: number, started: number) {
   const pct = done / TOTAL;
   const secs = (Date.now() - started) / 1000;
   const rate = done / secs;
@@ -70,8 +70,8 @@ async function main() {
   const started = Date.now();
   for (let start = 0; start < TOTAL; start += BATCH) {
     const n = Math.min(BATCH, TOTAL - start);
-    const values = [];
-    const params = [];
+    const values: string[] = [];
+    const params: string[] = [];
     for (let i = 0; i < n; i++) {
       const p = i * 5;
       values.push(`($${p + 1},$${p + 2},$${p + 3},$${p + 4},$${p + 5})`);

@@ -2,9 +2,27 @@
   "name": "pg_admin",
   "private": true,
   "scripts": {
-    "seed": "node seed.js"
+    "start": "tsx server.ts",
+    "dev": "nodemon --exec tsx server.ts",
+    "seed": "tsx seed.ts",
+    "psql": "docker exec -it -e PGPASSWORD=thisis@test12 postgresql psql -U asadmin -d pg_admin",
+    "size": "docker exec -e PGPASSWORD=thisis@test12 postgresql psql -U asadmin -d pg_admin -c 'select pg_size_pretty(pg_total_relation_size($$users$$)) as table_total, pg_size_pretty(pg_relation_size($$users$$)) as table_data, pg_size_pretty(pg_database_size(current_database())) as database, count(*) as rows from users'",
+    "size:disk": "docker system df -v | grep pgdata",
+    "drop": "docker exec -e PGPASSWORD=thisis@test12 postgresql psql -U asadmin -d pg_admin -c 'DROP TABLE IF EXISTS users'",
+    "vacuum": "docker exec -e PGPASSWORD=thisis@test12 postgresql psql -U asadmin -d pg_admin -c 'VACUUM FULL users'",
+    "reset": "npm run drop && npm run seed",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "express": "^4.21.2",
     "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.25",
+    "@types/node": "^26.2.0",
+    "@types/pg": "^8.21.0",
+    "nodemon": "^3.1.14",
+    "tsx": "^4.23.12",
+    "typescript": "^7.0.2"
   }
 }
