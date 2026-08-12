@@ -1,0 +1,10 @@
+{
+  "name": "pg_admin",
+  "private": true,
+  "scripts": {
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}
