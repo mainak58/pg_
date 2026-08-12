@@ -11,7 +11,12 @@
     "drop": "docker exec -e PGPASSWORD=thisis@test12 postgresql psql -U asadmin -d pg_admin -c 'DROP TABLE IF EXISTS users'",
     "vacuum": "docker exec -e PGPASSWORD=thisis@test12 postgresql psql -U asadmin -d pg_admin -c 'VACUUM FULL users'",
     "reset": "npm run drop && npm run seed",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "index": "tsx index.ts",
+    "index:email": "tsx index.ts email",
+    "index:phone": "tsx index.ts phone",
+    "index:ip": "tsx index.ts ip",
+    "remove:index": "tsx index.ts --drop"
   },
   "dependencies": {
     "express": "^4.21.2",

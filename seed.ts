@@ -12,7 +12,7 @@ const DOMAINS = ['gmail', 'yahoo', 'outlook', 'hotmail', 'proton', 'zoho'];
 const TLDS = ['com', 'net', 'org', 'io', 'co', 'in'];
 
 const rand = (n: number) => Math.floor(Math.random() * n);
-const pick = <T,>(a: T[]): T => a[rand(a.length)];
+const pick = <T>(a: T[]): T => a[rand(a.length)];
 
 function word(len: number) {
   let s = '';
@@ -48,7 +48,7 @@ function progress(done: number, started: number) {
   process.stdout.write(
     `\r${bar} ${(pct * 100).toFixed(1).padStart(5)}%  ` +
       `${done.toLocaleString()}/${TOTAL.toLocaleString()}  ` +
-      `${Math.round(rate).toLocaleString()} rows/s  ETA ${eta}s   `
+      `${Math.round(rate).toLocaleString()} rows/s  ETA ${eta}s   `,
   );
 }
 
@@ -79,7 +79,7 @@ async function main() {
     }
     await db.query(
       `INSERT INTO users (first_name, last_name, email, phone, ip) VALUES ${values.join(',')}`,
-      params
+      params,
     );
     progress(start + n, started);
   }
