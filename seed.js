@@ -38,6 +38,20 @@ function row() {
   ];
 }
 
+function progress(done, started) {
+  const pct = done / TOTAL;
+  const secs = (Date.now() - started) / 1000;
+  const rate = done / secs;
+  const eta = Math.round((TOTAL - done) / rate);
+  const width = 30;
+  const bar = '█'.repeat(Math.round(pct * width)).padEnd(width, '░');
+  process.stdout.write(
+    `\r${bar} ${(pct * 100).toFixed(1).padStart(5)}%  ` +
+      `${done.toLocaleString()}/${TOTAL.toLocaleString()}  ` +
+      `${Math.round(rate).toLocaleString()} rows/s  ETA ${eta}s   `
+  );
+}
+
 async function main() {
   const db = new Client({ connectionString: DATABASE_URL });
   await db.connect();
@@ -67,7 +81,7 @@ async function main() {
       `INSERT INTO users (first_name, last_name, email, phone, ip) VALUES ${values.join(',')}`,
       params
     );
-    process.stdout.write(`\r${start + n}/${TOTAL}`);
+    progress(start + n, started);
   }
 
   console.log(`\ndone in ${((Date.now() - started) / 1000).toFixed(1)}s`);
